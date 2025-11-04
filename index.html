@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Still Alive — Credits (no music)</title>
+<style>
+  :root{
+    --bg:#000;
+    --text:#b2b2b2;
+    --accent:#ff8c00;
+    --credit-size:20px;
+  }
+  html,body{height:100%;margin:0;background:radial-gradient(ellipse at center,#111 0%, #000 60%);font-family: "Segoe UI", Roboto, Arial, sans-serif;color:var(--text);}
+  .stage{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:4vh 2rem;
+    box-sizing:border-box;
+  }
+
+  /* Portal-like ring faint effect */
+  .stage::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255,140,0,0.02) 0 15%, transparent 16%),
+      radial-gradient(circle at 50% 75%, rgba(255,140,0,0.03) 0 10%, transparent 12%);
+    pointer-events:none;
+    mix-blend-mode:screen;
+  }
+
+  .credits-wrap{
+    width:min(900px, 93%);
+    text-align:center;
+    transform:translateY(100%);
+    animation:scrollUp linear forwards;
+    animation-duration: 70s; /* adjust total duration here */
+    will-change:transform;
+  }
+
+  @keyframes scrollUp{
+    0%{transform:translateY(100%);}
+    100%{transform:translateY(-130%);}
+  }
+
+  h1.title{
+    font-size:clamp(20px,3.2vw,44px);
+    letter-spacing:2px;
+    margin:0 0 1rem 0;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+
+  .section{
+    margin:2rem 0;
+  }
+
+  .line{
+    font-size:clamp(14px,1.8vw,var(--credit-size));
+    margin:0.5rem 0;
+    opacity:0.95;
+  }
+
+  .small{
+    font-size:clamp(12px,1.2vw,14px);
+    opacity:0.8;
+  }
+
+  .center{
+    text-align:center;
+  }
+
+  .spacer{height:2rem}
+
+  /* subtle fade at top & bottom */
+  .fade-top, .fade-bottom{
+    position:absolute;
+    left:0;right:0;height:12vh;
+    pointer-events:none;
+    z-index:2;
+  }
+  .fade-top{
+    top:0;
+    background:linear-gradient(to bottom, var(--bg), transparent);
+  }
+  .fade-bottom{
+    bottom:0;
+    background:linear-gradient(to top, var(--bg), transparent);
+  }
+
+  /* small credit style touches */
+  .credit-role{color:#dcdcdc; font-weight:600; letter-spacing:0.6px;}
+  .credit-name{color:#c9c9c9; margin-top:0.15rem;}
+  .italic{font-style:italic; opacity:0.9;}
+  .excerpt{margin-top:1rem; color: #e6e6e6; font-weight:600;}
+  .placeholder{color:#777; font-style:italic;}
+  footer{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    color:#666;
+    z-index:3;
+  }
+
+  /* make it responsive for shorter durations on small screens */
+  @media (max-height:600px){
+    .credits-wrap{animation-duration: 45s;}
+  }
+</style>
+</head>
+<body>
+  <div class="stage" role="main" aria-label="Portal style credits - Still Alive (no music)">
+    <div class="fade-top"></div>
+    <div class="credits-wrap" id="credits">
+      <!-- Top padding so the scroll begins off-screen -->
+      <div class="spacer" style="height:30vh;"></div>
+
+      <div class="section center">
+        <h1 class="title">STILL ALIVE — CREDITS</h1>
+        <div class="line small italic">Portal • Credits (without music)</div>
+      </div>
+
+      <div class="section center">
+        <div class="excerpt">"This was a triumph."</div>
+        <div class="line small">— short excerpt shown (copyright)</div>
+      </div>
+
+      <div class="section">
+        <div class="line credit-role">Written & Performed by</div>
+        <div class="line credit-name">[Name(s) removed — provide your own text]</div>
+      </div>
+
+      <div class="section">
+        <div class="line credit-role">Voice</div>
+        <div class="line credit-name">GLaDOS (voice)</div>
+      </div>
+
+      <div class="section">
+        <div class="line credit-role">Original Music</div>
+        <div class="line credit-name">[Music removed — no audio in this version]</div>
+      </div>
+
+      <div class="section">
+        <div class="line credit-role">Lyrics (placeholders)</div>
+        <!-- PLACEHOLDERS: Replace these with your own supplied text -->
+        <p class="line placeholder">[Lyrics line 1 — paste here]</p>
+        <p class="line placeholder">[Lyrics line 2 — paste here]</p>
+        <p class="line placeholder">[Lyrics line 3 — paste here]</p>
+        <p class="line placeholder">[Lyrics line 4 — paste here]</p>
+        <p class="line placeholder">[...add as many lines as you like...]</p>
+      </div>
+
+      <div class="section">
+        <div class="line credit-role">Produced by</div>
+        <div class="line credit-name">[Producer Name]</div>
+      </div>
+
+      <div class="section">
+        <div class="line credit-role">Special Thanks</div>
+        <div class="line credit-name">The Aperture Science Team</div>
+        <div class="line credit-name">All test subjects</div>
+      </div>
+
+      <div class="section center">
+        <div class="line small">END CREDITS</div>
+      </div>
+
+      <!-- bottom padding so the scroll finishes off-screen -->
+      <div class="spacer" style="height:40vh;"></div>
+    </div>
+
+    <div class="fade-bottom"></div>
+  </div>
+
+  <footer>
+    Note: full copyrighted lyrics cannot be provided. Paste your own lyrics into the placeholders above if you have permission.
+  </footer>
+
+  <script>
+    // Optional: allow user to paste lyrics via prompt (keeps file self-contained).
+    // WARNING: This does not fetch or reveal copyrighted lyrics by itself.
+    (function(){
+      // If user presses 'L', prompt to paste lines (quick edit while viewing).
+      window.addEventListener('keydown', function(e){
+        if(e.key.toLowerCase() === 'l'){
+          e.preventDefault();
+          const text = prompt("Paste your lyrics (or any text). Each line will become a new credit line:", "");
+          if(text){
+            const lines = text.split(/\r?\n/).filter(Boolean);
+            const container = document.createElement('div');
+            container.className = 'section';
+            lines.forEach(line=>{
+              const p = document.createElement('p');
+              p.className = 'line';
+              p.textContent = line;
+              container.appendChild(p);
+            });
+            // insert before the placeholder lyrics block
+            const placeholder = document.querySelector('.placeholder');
+            if(placeholder) placeholder.parentNode.insertBefore(container, placeholder.parentNode);
+            // remove placeholders
+            document.querySelectorAll('.placeholder').forEach(n=>n.remove());
+            // restart the animation so newly added content scrolls from start
+            const credits = document.getElementById('credits');
+            credits.style.animation = 'none';
+            // force reflow
+            void credits.offsetWidth;
+            credits.style.animation = '';
+            credits.style.animationDuration = window.getComputedStyle(credits).animationDuration;
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
