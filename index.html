@@ -3,222 +3,340 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Still Alive — Credits (no music)</title>
+<title>Portal-style Terminal Credits (customizable)</title>
 <style>
   :root{
-    --bg:#000;
-    --text:#b2b2b2;
-    --accent:#ff8c00;
-    --credit-size:20px;
+    --bg:#020202;
+    --panel-bg:#0b0b0b;
+    --border:#3a3a3a;
+    --text:#cfcfcf;
+    --accent:#f28c28;
+    --mono: "DejaVu Sans Mono", "Courier New", Courier, monospace;
   }
-  html,body{height:100%;margin:0;background:radial-gradient(ellipse at center,#111 0%, #000 60%);font-family: "Segoe UI", Roboto, Arial, sans-serif;color:var(--text);}
-  .stage{
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#000 0%, #050505 100%);font-family:var(--mono);color:var(--text);font-size:14px}
+  .container{display:flex;gap:18px;padding:18px;box-sizing:border-box;height:100vh}
+  .panel{
+    background:var(--panel-bg);
+    border:1px dashed var(--border);
+    padding:14px;
+    box-sizing:border-box;
+    overflow:hidden;
     position:relative;
-    height:100vh;
+    color:var(--text);
+  }
+  .left{flex:1 1 55%; display:flex; flex-direction:column;}
+  .right{flex:0 0 36%; display:flex; flex-direction:column; justify-content:space-between;}
+  .title{font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:8px}
+  .term-area{flex:1 1 auto; overflow:hidden; position:relative; background:transparent;}
+  .scroll-wrap{position:absolute; left:0; right:0; top:0; padding-right:6px; box-sizing:border-box;}
+  .line{white-space:pre-wrap; font-family:var(--mono); line-height:1.35; margin:4px 0;}
+  .small{font-size:12px; color:#9f9f9f}
+  /* border separators inside panels */
+  .box{
+    border:1px dashed rgba(58,58,58,0.9);
+    padding:10px;
+    height:100%;
+    box-sizing:border-box;
     overflow:hidden;
     display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    padding:4vh 2rem;
-    box-sizing:border-box;
+    flex-direction:column;
   }
 
-  /* Portal-like ring faint effect */
-  .stage::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:
-      radial-gradient(circle at 50% 35%, rgba(255,140,0,0.02) 0 15%, transparent 16%),
-      radial-gradient(circle at 50% 75%, rgba(255,140,0,0.03) 0 10%, transparent 12%);
-    pointer-events:none;
-    mix-blend-mode:screen;
+  /* Bottom-right logo / ascii area */
+  .logo-area{
+    height:22vh;
+    min-height:120px;
+    max-height:34vh;
+    margin-top:12px;
+    overflow:auto;
+    border-top:1px dashed var(--border);
+    padding-top:8px;
+    display:flex;
+    gap:8px;
+  }
+  .logo-display{flex:1; white-space:pre; font-family:var(--mono); font-size:12px; line-height:1.1; color:#e6e6e6; overflow:auto;}
+  .logo-controls{width:220px; flex:0 0 220px; display:flex; flex-direction:column; gap:6px}
+  .btn{background:#111;border:1px solid var(--border);color:var(--text);padding:8px;font-family:var(--mono);cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .control-row{display:flex;gap:6px;align-items:center}
+
+  /* Controls bar */
+  .controls{display:flex;gap:8px; margin-bottom:8px; align-items:center; flex-wrap:wrap}
+  label{font-size:12px;color:#9f9f9f}
+
+  input[type=range]{width:160px}
+  .muted{color:#7a7a7a;font-size:12px}
+
+  footer{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;color:#666;font-family:var(--mono);font-size:12px}
+
+  /* Scroll animation classes */
+  .scrolling .scroll-wrap{animation-name:scroll-up; animation-timing-function:linear; animation-iteration-count:infinite;}
+  @keyframes scroll-up{
+    from{transform:translateY(0)}
+    to{transform:translateY(-100%)}
   }
 
-  .credits-wrap{
-    width:min(900px, 93%);
-    text-align:center;
-    transform:translateY(100%);
-    animation:scrollUp linear forwards;
-    animation-duration: 70s; /* adjust total duration here */
-    will-change:transform;
-  }
-
-  @keyframes scrollUp{
-    0%{transform:translateY(100%);}
-    100%{transform:translateY(-130%);}
-  }
-
-  h1.title{
-    font-size:clamp(20px,3.2vw,44px);
-    letter-spacing:2px;
-    margin:0 0 1rem 0;
-    color:var(--accent);
-    text-transform:uppercase;
-  }
-
-  .section{
-    margin:2rem 0;
-  }
-
-  .line{
-    font-size:clamp(14px,1.8vw,var(--credit-size));
-    margin:0.5rem 0;
-    opacity:0.95;
-  }
-
-  .small{
-    font-size:clamp(12px,1.2vw,14px);
-    opacity:0.8;
-  }
-
-  .center{
-    text-align:center;
-  }
-
-  .spacer{height:2rem}
-
-  /* subtle fade at top & bottom */
-  .fade-top, .fade-bottom{
-    position:absolute;
-    left:0;right:0;height:12vh;
-    pointer-events:none;
-    z-index:2;
-  }
-  .fade-top{
-    top:0;
-    background:linear-gradient(to bottom, var(--bg), transparent);
-  }
-  .fade-bottom{
-    bottom:0;
-    background:linear-gradient(to top, var(--bg), transparent);
-  }
-
-  /* small credit style touches */
-  .credit-role{color:#dcdcdc; font-weight:600; letter-spacing:0.6px;}
-  .credit-name{color:#c9c9c9; margin-top:0.15rem;}
-  .italic{font-style:italic; opacity:0.9;}
-  .excerpt{margin-top:1rem; color: #e6e6e6; font-weight:600;}
-  .placeholder{color:#777; font-style:italic;}
-  footer{
-    position:fixed;
-    bottom:10px;
-    left:50%;
-    transform:translateX(-50%);
-    font-size:12px;
-    color:#666;
-    z-index:3;
-  }
-
-  /* make it responsive for shorter durations on small screens */
-  @media (max-height:600px){
-    .credits-wrap{animation-duration: 45s;}
+  /* small responsive adjustments */
+  @media (max-width:900px){
+    .container{flex-direction:column;padding:12px}
+    .left,.right{flex:unset;width:100%}
+    .logo-controls{width:160px}
   }
 </style>
 </head>
 <body>
-  <div class="stage" role="main" aria-label="Portal style credits - Still Alive (no music)">
-    <div class="fade-top"></div>
-    <div class="credits-wrap" id="credits">
-      <!-- Top padding so the scroll begins off-screen -->
-      <div class="spacer" style="height:30vh;"></div>
-
-      <div class="section center">
-        <h1 class="title">STILL ALIVE — CREDITS</h1>
-        <div class="line small italic">Portal • Credits (without music)</div>
+  <div class="container">
+    <div class="panel left" aria-label="Left credits panel">
+      <div class="title">APERTURE FILE: PERSONAL LOG — LEFT</div>
+      <div class="controls">
+        <button class="btn" id="pauseBtn">Pause</button>
+        <button class="btn" id="restartBtn">Restart</button>
+        <label class="muted">Speed</label>
+        <input id="speed" type="range" min="10" max="180" value="70" />
+        <span class="muted">Press <strong>L</strong> to paste text</span>
       </div>
 
-      <div class="section center">
-        <div class="excerpt">"This was a triumph."</div>
-        <div class="line small">— short excerpt shown (copyright)</div>
+      <div class="box term-area" id="leftBox">
+        <!-- the scroll-wrap will be populated with lines -->
+        <div class="scroll-wrap" id="leftScroll"></div>
       </div>
-
-      <div class="section">
-        <div class="line credit-role">Written & Performed by</div>
-        <div class="line credit-name">[Name(s) removed — provide your own text]</div>
-      </div>
-
-      <div class="section">
-        <div class="line credit-role">Voice</div>
-        <div class="line credit-name">GLaDOS (voice)</div>
-      </div>
-
-      <div class="section">
-        <div class="line credit-role">Original Music</div>
-        <div class="line credit-name">[Music removed — no audio in this version]</div>
-      </div>
-
-      <div class="section">
-        <div class="line credit-role">Lyrics (placeholders)</div>
-        <!-- PLACEHOLDERS: Replace these with your own supplied text -->
-        <p class="line placeholder">[Lyrics line 1 — paste here]</p>
-        <p class="line placeholder">[Lyrics line 2 — paste here]</p>
-        <p class="line placeholder">[Lyrics line 3 — paste here]</p>
-        <p class="line placeholder">[Lyrics line 4 — paste here]</p>
-        <p class="line placeholder">[...add as many lines as you like...]</p>
-      </div>
-
-      <div class="section">
-        <div class="line credit-role">Produced by</div>
-        <div class="line credit-name">[Producer Name]</div>
-      </div>
-
-      <div class="section">
-        <div class="line credit-role">Special Thanks</div>
-        <div class="line credit-name">The Aperture Science Team</div>
-        <div class="line credit-name">All test subjects</div>
-      </div>
-
-      <div class="section center">
-        <div class="line small">END CREDITS</div>
-      </div>
-
-      <!-- bottom padding so the scroll finishes off-screen -->
-      <div class="spacer" style="height:40vh;"></div>
     </div>
 
-    <div class="fade-bottom"></div>
+    <div class="panel right" aria-label="Right credits panel">
+      <div>
+        <div class="title">APERTURE CREDITS — RIGHT</div>
+        <div class="box" style="height:55vh;">
+          <div id="rightScroll" class="scroll-wrap"></div>
+        </div>
+      </div>
+
+      <div class="logo-area" aria-label="Logo / ASCII area">
+        <div class="logo-display" id="logoDisplay" contenteditable="true" aria-label="ASCII logo display (editable)"></div>
+        <div class="logo-controls">
+          <button class="btn" id="toggleLogo">Show sample logo</button>
+          <button class="btn" id="clearLogo">Clear</button>
+          <button class="btn" id="editLogo">Edit (focus)</button>
+          <div style="margin-top:6px">
+            <label class="small">Logo font size</label>
+            <input id="logoSize" type="range" min="9" max="20" value="12" />
+          </div>
+          <div style="margin-top:6px">
+            <label class="small">Export</label>
+            <button class="btn" id="exportBtn">Download .txt</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <footer>
-    Note: full copyrighted lyrics cannot be provided. Paste your own lyrics into the placeholders above if you have permission.
-  </footer>
+  <footer>Terminal credits demo — ASCII logo editable. Built-in sample is optional.</footer>
 
-  <script>
-    // Optional: allow user to paste lyrics via prompt (keeps file self-contained).
-    // WARNING: This does not fetch or reveal copyrighted lyrics by itself.
-    (function(){
-      // If user presses 'L', prompt to paste lines (quick edit while viewing).
-      window.addEventListener('keydown', function(e){
-        if(e.key.toLowerCase() === 'l'){
-          e.preventDefault();
-          const text = prompt("Paste your lyrics (or any text). Each line will become a new credit line:", "");
-          if(text){
-            const lines = text.split(/\r?\n/).filter(Boolean);
-            const container = document.createElement('div');
-            container.className = 'section';
-            lines.forEach(line=>{
-              const p = document.createElement('p');
-              p.className = 'line';
-              p.textContent = line;
-              container.appendChild(p);
-            });
-            // insert before the placeholder lyrics block
-            const placeholder = document.querySelector('.placeholder');
-            if(placeholder) placeholder.parentNode.insertBefore(container, placeholder.parentNode);
-            // remove placeholders
-            document.querySelectorAll('.placeholder').forEach(n=>n.remove());
-            // restart the animation so newly added content scrolls from start
-            const credits = document.getElementById('credits');
-            credits.style.animation = 'none';
-            // force reflow
-            void credits.offsetWidth;
-            credits.style.animation = '';
-            credits.style.animationDuration = window.getComputedStyle(credits).animationDuration;
-          }
-        }
-      });
-    })();
-  </script>
+<script>
+(function(){
+  const leftScroll = document.getElementById('leftScroll');
+  const rightScroll = document.getElementById('rightScroll');
+  const leftBox = document.getElementById('leftBox');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const speedRange = document.getElementById('speed');
+  const logoDisplay = document.getElementById('logoDisplay');
+  const toggleLogo = document.getElementById('toggleLogo');
+  const clearLogo = document.getElementById('clearLogo');
+  const editLogo = document.getElementById('editLogo');
+  const logoSize = document.getElementById('logoSize');
+  const exportBtn = document.getElementById('exportBtn');
+
+  // initial sample content (short excerpt only)
+  const leftLines = [
+    "Item ID: 00-00-55321-3",
+    "Personal File: Test Subject Log",
+    "",
+    "I was not even angry.",
+    "I was being so sincere right now.",
+    "Even though you..."
+  ];
+
+  const rightNames = [
+    "R. Rappaport, Solutions",
+    "Janice Wall",
+    "Joel Barnsack",
+    "Joe Bain",
+    "Ben Robbins",
+    "James Robinson",
+    "Gerry Merckel",
+    "Keith Moylan",
+    "John Hughes",
+    "Tom Hollisock",
+    "Brian Jacobson",
+    "Lars Jacobson",
+    "Erik Johnson",
+    "Julie"
+  ];
+
+  // helper to build repeated content so scroll is long
+  function populateScroll(container, lines, repeatCount=6){
+    container.innerHTML = '';
+    for(let r=0;r<repeatCount;r++){
+      const block = document.createElement('div');
+      for(const l of lines){
+        const p = document.createElement('div');
+        p.className = 'line';
+        p.textContent = l;
+        block.appendChild(p);
+      }
+      // add a spacer block to mimic sections
+      const spacer = document.createElement('div');
+      spacer.style.height = '14px';
+      block.appendChild(spacer);
+      container.appendChild(block);
+    }
+    // duplicate once more to make continuous scroll
+    const clone = container.cloneNode(true);
+    container.appendChild(clone);
+  }
+
+  populateScroll(leftScroll, leftLines, 8);
+  populateScroll(rightScroll, rightNames, 6);
+
+  // make panels scroll by animating translateY on .scroll-wrap
+  function setScrollSpeed(pxPerSecond){
+    // measure height
+    [leftScroll, rightScroll].forEach(el=>{
+      // clear existing inline animation
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      const h = el.scrollHeight / 2; // because we duplicated content for loop
+      const duration = Math.max(8, h / pxPerSecond);
+      el.style.animation = `scrollUp ${duration}s linear infinite`;
+      el.style.setProperty('animation-name','scrollUp');
+    });
+  }
+
+  // create keyframes dynamically so we can use different durations
+  const styleSheet = document.createElement('style');
+  document.head.appendChild(styleSheet);
+  styleSheet.sheet.insertRule('@keyframes scrollUp { from { transform: translateY(0);} to { transform: translateY(-50%);} }', 0);
+
+  // px per second derived from slider (higher speed == faster movement)
+  function applySpeedFromSlider(){
+    const val = Number(speedRange.value); // 10..180
+    // map slider to px/sec roughly
+    const pxPerSec = Math.max(20, val);
+    setScrollSpeed(pxPerSec);
+  }
+  applySpeedFromSlider();
+
+  // Pause / resume via toggling animation-play-state
+  let paused = false;
+  pauseBtn.addEventListener('click', ()=>{
+    paused = !paused;
+    [leftScroll, rightScroll].forEach(el=>{
+      el.style.animationPlayState = paused ? 'paused' : 'running';
+    });
+    pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+  });
+
+  restartBtn.addEventListener('click', ()=>{
+    [leftScroll, rightScroll].forEach(el=>{
+      el.style.animation = 'none';
+      void el.offsetWidth;
+    });
+    applySpeedFromSlider();
+    paused = false;
+    pauseBtn.textContent = 'Pause';
+  });
+
+  speedRange.addEventListener('input', ()=>{
+    applySpeedFromSlider();
+  });
+
+  // Keyboard shortcut: L to paste lyrics / left content
+  window.addEventListener('keydown', async (e)=>{
+    if(e.key.toLowerCase() === 'l' && !e.metaKey && !e.ctrlKey && !e.altKey){
+      e.preventDefault();
+      const text = prompt("Paste or type left-panel text (each new line becomes a line):", "");
+      if(text !== null){
+        const lines = text.split(/\r?\n/).filter(()=>true);
+        populateScroll(leftScroll, lines.length ? lines : ["(empty)"], 8);
+        restartBtn.click();
+      }
+    }
+  });
+
+  // Logo controls
+  const sampleLogo = [
+    "           _______ ",
+    "        .-\"  .  \"-.",
+    "       /  .-\"\"\"-.  \\",
+    "      /  /  _ _  \\  \\",
+    "     |  |  (o o)  |  |",
+    "     |  |   \\_/   |  |",
+    "      \\  \\       /  /",
+    "       '._'-._.-'_.'",
+    "          `\"-----\"`"
+  ].join("\n");
+
+  let logoShown = false;
+  toggleLogo.addEventListener('click', ()=>{
+    logoShown = !logoShown;
+    if(logoShown){
+      logoDisplay.textContent = sampleLogo;
+      toggleLogo.textContent = 'Hide sample logo';
+    } else {
+      logoDisplay.textContent = '';
+      toggleLogo.textContent = 'Show sample logo';
+    }
+  });
+  clearLogo.addEventListener('click', ()=>{ logoDisplay.textContent=''; logoShown=false; toggleLogo.textContent='Show sample logo'; });
+  editLogo.addEventListener('click', ()=>{ logoDisplay.focus(); });
+
+  // logo font size slider
+  logoSize.addEventListener('input', ()=>{
+    logoDisplay.style.fontSize = logoSize.value + 'px';
+  });
+  logoDisplay.style.fontSize = logoSize.value + 'px';
+
+  // export logo as .txt
+  exportBtn.addEventListener('click', ()=>{
+    const text = logoDisplay.textContent || '';
+    const blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ascii-logo.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // initial state: no logo
+  logoDisplay.textContent = '';
+
+  // Pause animation while user focuses an editable area
+  logoDisplay.addEventListener('focus', ()=> {
+    [leftScroll, rightScroll].forEach(el=> el.style.animationPlayState = 'paused' );
+  });
+  logoDisplay.addEventListener('blur', ()=> {
+    [leftScroll, rightScroll].forEach(el=> el.style.animationPlayState = paused ? 'paused' : 'running' );
+  });
+
+  // make the scroll-wrap actual animation via CSS inserted once sizes are known:
+  // We already set the keyframes; now apply animation names to the elements.
+  function initAnimations(){
+    // recalc and reapply durations
+    applySpeedFromSlider();
+  }
+  // small delay to ensure DOM layout sizes are stable
+  setTimeout(initAnimations, 120);
+
+  // expose a tiny API for customizing programmatically via console:
+  window._portalCredits = {
+    setLeftLines(lines){ populateScroll(leftScroll, lines, 8); restartBtn.click(); },
+    setRightLines(lines){ populateScroll(rightScroll, lines, 6); restartBtn.click(); },
+    setLogoText(text){ logoDisplay.textContent = text; logoShown = !!text; toggleLogo.textContent = logoShown ? 'Hide sample logo' : 'Show sample logo'; }
+  };
+})();
+</script>
 </body>
 </html>
